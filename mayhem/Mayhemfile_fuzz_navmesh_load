@@ -1,0 +1,12 @@
+project: savantenvs/moon
+target: fuzz_navmesh_load
+
+cmds:
+  - cmd: /mayhem/fuzz_navmesh_load
+    libfuzzer: true
+    timeout: 5
+    max_length: 65536
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_navmesh_load/testsuite
